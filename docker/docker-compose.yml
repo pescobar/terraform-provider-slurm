@@ -5,7 +5,11 @@
 #   docker compose build && docker compose up -d
 #
 # Required env vars (or set in .env):
-#   SLURM_VERSION   — e.g. 25.11.4  (tag of the GHCR image to pull/build)
+#   SLURM_VERSION        — e.g. 25.11.4  (tag of the GHCR image to pull/build)
+#
+# Required only for `docker compose build` (pulling doesn't need it):
+#   SLURM_TARBALL_SHA256 — sha256 of https://download.schedmd.com/slurm/slurm-${SLURM_VERSION}.tar.bz2,
+#                          from SchedMD's published checksum for that release.
 #
 # Optional env vars:
 #   MYSQL_DATABASE  — default: slurm_acct_db
@@ -39,6 +43,7 @@ services:
       context: .
       args:
         SLURM_VERSION: ${SLURM_VERSION:?SLURM_VERSION is required}
+        SLURM_TARBALL_SHA256: ${SLURM_TARBALL_SHA256:-}
     command: ["slurmdbd"]
     container_name: slurmdbd
     hostname: slurmdbd
