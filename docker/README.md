@@ -19,10 +19,16 @@ and the `SLURM_API_VERSION` provider setting expect:
 
 ## Building a new image
 
-Run from inside the `docker/` directory:
+Run from inside the `docker/` directory. `SLURM_TARBALL_SHA256` is the
+checksum SchedMD publishes for that release's source tarball
+(https://download.schedmd.com/slurm/slurm-<version>.tar.bz2) — the build
+verifies the download against it and fails if they don't match:
 
 ```bash
-docker build --build-arg SLURM_VERSION=26.05.1 -t ghcr.io/pescobar/slurm-test:26.05.1 .
+docker build \
+  --build-arg SLURM_VERSION=26.05.1 \
+  --build-arg SLURM_TARBALL_SHA256=c2de57f0b5cdcb5e50543706ab9cb812263a9366e5152c1e716aaf66d307e07c \
+  -t ghcr.io/pescobar/slurm-test:26.05.1 .
 ```
 
 The build compiles Slurm from the official SchedMD source tarball — expect
